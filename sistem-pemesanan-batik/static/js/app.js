@@ -75,9 +75,9 @@ function tipeBadge(jenis) {
 }
 
 function stokBadge(stok) {
-  if (stok === 0) return `<span class="badge badge-danger">Habis</span>`;
-  if (stok <= 3) return `<span class="badge badge-warning">Sisa ${stok} · menipis</span>`;
-  return `<span class="badge badge-success">${stok} tersedia</span>`;
+  if (stok === 0) return `<span class="badge badge-danger">Stok habis</span>`;
+  if (stok <= 3) return `<span class="badge badge-warning">Sisa ${stok} pcs · menipis</span>`;
+  return `<span class="badge badge-success">Sisa ${stok} pcs</span>`;
 }
 
 function setTombolSibuk(tombol, teks) {
@@ -220,7 +220,7 @@ function receiptHtml(trx) {
     <article class="receipt-sheet" aria-label="Pratinjau struk ${esc(trx.id_transaksi)}">
       <header class="receipt-head">
         <svg class="receipt-motif" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-batik"></use></svg>
-        <h4>Toko Batik Rofi</h4>
+        <h3>Toko Batik Rofi</h3>
         <p>Jl. Batik Indah No. 17, Pekalongan</p>
       </header>
       <dl class="receipt-meta">
@@ -360,7 +360,7 @@ function initNavigasi() {
   $("sidebarOverlay").addEventListener("click", () => tutupNavigasiMobile());
 
   window.addEventListener("resize", () => {
-    if (window.innerWidth > 960) tutupNavigasiMobile(false);
+    if (window.innerWidth > 900) tutupNavigasiMobile(false);
   });
 }
 
@@ -574,27 +574,24 @@ function renderPicker() {
     const label = habis ? "Stok habis" : batasTercapai ? "Maks. stok" : "Tambah";
     const ikon = nonaktif ? "" : `<svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>`;
     const ariaLabel = nonaktif
-      ? `${label}: ${item.nama}`
-      : `Tambah ${item.nama} ke transaksi`;
+      ? `${label}: ${item.nama}, sisa stok ${item.stok}`
+      : `Tambah ${item.nama} ke transaksi, harga ${rupiah(item.harga_jual)}, sisa stok ${item.stok}`;
 
     return `
-      <article class="picker-item ${nonaktif ? "is-max" : ""}" aria-label="${esc(item.nama)}">
-        <div class="picker-item-head">
-          <strong>${esc(item.nama)}</strong>
+      <button class="picker-item ${nonaktif ? "is-max" : ""}" type="button" data-tambah-produk="${esc(item.kode)}" ${nonaktif ? "disabled" : ""} aria-label="${esc(ariaLabel)}">
+        <span class="picker-item-head">
           <span class="picker-item-code">${esc(item.kode)}</span>
-        </div>
-        <div class="picker-item-meta">
+          <strong>${esc(item.nama)}</strong>
+        </span>
+        <span class="picker-item-meta">
           ${jenisBadge(item.jenis)}
           ${stokBadge(item.stok)}
-        </div>
-        <div class="picker-item-foot">
+        </span>
+        <span class="picker-item-foot">
           <span class="picker-item-price">${rupiah(item.harga_jual)}</span>
-          <button class="btn btn-sm btn-soft" type="button" data-tambah-produk="${esc(item.kode)}" ${nonaktif ? "disabled" : ""} aria-label="${esc(ariaLabel)}">
-            ${ikon}
-            <span>${label}</span>
-          </button>
-        </div>
-      </article>`;
+          <span class="picker-add">${ikon}<span>${label}</span></span>
+        </span>
+      </button>`;
   }).join("");
 }
 

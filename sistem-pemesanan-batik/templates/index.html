@@ -106,30 +106,40 @@
       </div>
 
       <nav class="nav" aria-label="Navigasi utama">
-        <button class="nav-item active" type="button" data-page="dashboard" aria-current="page">
-          <span class="nav-icon" aria-hidden="true"><svg class="icon"><use href="#icon-dashboard"></use></svg></span>
-          <span>Dasbor</span>
-        </button>
-        <button class="nav-item" type="button" data-page="produk">
-          <span class="nav-icon" aria-hidden="true"><svg class="icon"><use href="#icon-produk"></use></svg></span>
-          <span>Produk</span>
-        </button>
-        <button class="nav-item" type="button" data-page="pelanggan">
-          <span class="nav-icon" aria-hidden="true"><svg class="icon"><use href="#icon-pelanggan"></use></svg></span>
-          <span>Pelanggan</span>
-        </button>
-        <button class="nav-item" type="button" data-page="transaksi">
-          <span class="nav-icon" aria-hidden="true"><svg class="icon"><use href="#icon-transaksi"></use></svg></span>
-          <span>Transaksi</span>
-        </button>
-        <button class="nav-item" type="button" data-page="laporan">
-          <span class="nav-icon" aria-hidden="true"><svg class="icon"><use href="#icon-laporan"></use></svg></span>
-          <span>Laporan</span>
-        </button>
-        <button class="nav-item" type="button" data-page="konsol">
-          <span class="nav-icon" aria-hidden="true"><svg class="icon"><use href="#icon-konsol"></use></svg></span>
-          <span>Konsol</span>
-        </button>
+        <div class="nav-group nav-main" role="group" aria-label="Alur utama toko">
+          <button class="nav-item active" type="button" data-page="dashboard" aria-current="page">
+            <span class="nav-icon" aria-hidden="true"><svg class="icon"><use href="#icon-dashboard"></use></svg></span>
+            <span class="nav-label">Dasbor</span>
+          </button>
+          <button class="nav-item" type="button" data-page="produk">
+            <span class="nav-icon" aria-hidden="true"><svg class="icon"><use href="#icon-produk"></use></svg></span>
+            <span class="nav-label">Produk</span>
+          </button>
+          <button class="nav-item" type="button" data-page="pelanggan">
+            <span class="nav-icon" aria-hidden="true"><svg class="icon"><use href="#icon-pelanggan"></use></svg></span>
+            <span class="nav-label">Pelanggan</span>
+          </button>
+          <button class="nav-item" type="button" data-page="transaksi">
+            <span class="nav-icon" aria-hidden="true"><svg class="icon"><use href="#icon-transaksi"></use></svg></span>
+            <span class="nav-label">Transaksi</span>
+          </button>
+          <button class="nav-item" type="button" data-page="laporan">
+            <span class="nav-icon" aria-hidden="true"><svg class="icon"><use href="#icon-laporan"></use></svg></span>
+            <span class="nav-label">Laporan</span>
+          </button>
+        </div>
+
+        <div class="nav-separator" aria-hidden="true">
+          <span>Pengembang</span>
+        </div>
+
+        <div class="nav-group nav-dev" role="group" aria-label="Mode pengembang">
+          <button class="nav-item nav-item-dev" type="button" data-page="konsol">
+            <span class="nav-icon" aria-hidden="true"><svg class="icon"><use href="#icon-konsol"></use></svg></span>
+            <span class="nav-label">Konsol</span>
+            <span class="nav-badge">Mode Dev / CLI</span>
+          </button>
+        </div>
       </nav>
 
       <div class="sidebar-card">
@@ -160,9 +170,7 @@
 
       <div class="content">
         <!-- ============================ DASBOR ============================ -->
-        <section class="page active" id="page-dashboard" aria-labelledby="dashboardHeading">
-          <h2 class="sr-only" id="dashboardHeading">Ringkasan dasbor</h2>
-
+        <section class="page active" id="page-dashboard" aria-label="Ringkasan dasbor">
           <div class="stat-grid">
             <article class="stat-card stat-primary">
               <span class="stat-label">Total Pendapatan</span>
@@ -190,7 +198,7 @@
             <article class="panel">
               <div class="panel-head">
                 <div>
-                  <h3>Produk Terlaris</h3>
+                  <h2>Produk Terlaris</h2>
                   <p class="panel-sub">Paling banyak terjual sejauh ini</p>
                 </div>
                 <button class="btn btn-ghost btn-sm" data-go="laporan" type="button">Lihat laporan</button>
@@ -201,7 +209,7 @@
             <article class="panel">
               <div class="panel-head">
                 <div>
-                  <h3>Stok Menipis</h3>
+                  <h2>Stok Menipis</h2>
                   <p class="panel-sub">Sisa 3 pcs atau kurang</p>
                 </div>
                 <button class="btn btn-ghost btn-sm" data-go="produk" type="button">Kelola produk</button>
@@ -213,7 +221,7 @@
           <article class="panel">
             <div class="panel-head">
               <div>
-                <h3>Transaksi Terbaru</h3>
+                <h2>Transaksi Terbaru</h2>
                 <p class="panel-sub">Lima transaksi terakhir yang tercatat</p>
               </div>
               <button class="btn btn-primary btn-sm" data-go="transaksi" type="button">
@@ -241,12 +249,9 @@
         </section>
 
         <!-- ============================ PRODUK ============================ -->
-        <section class="page" id="page-produk" aria-labelledby="produkHeading">
+        <section class="page" id="page-produk" aria-label="Daftar produk batik">
           <div class="page-head">
-            <div>
-              <h2 id="produkHeading">Daftar Produk Batik</h2>
-              <p class="muted">Harga jual dihitung otomatis dari jenis batik.</p>
-            </div>
+            <p class="page-desc">Harga jual dihitung otomatis dari jenis batik.</p>
             <button class="btn btn-primary" id="toggleProdukForm" type="button" aria-controls="formProduk" aria-expanded="false">
               <svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
               <span>Tambah Produk</span>
@@ -254,7 +259,7 @@
           </div>
 
           <form id="formProduk" class="panel form-panel hidden" aria-label="Form tambah produk">
-            <h3 class="form-title">Tambah Produk Baru</h3>
+            <h2 class="form-title">Tambah Produk Baru</h2>
             <div class="form-grid">
               <div class="form-field">
                 <label for="produkJenis">Jenis batik</label>
@@ -327,12 +332,9 @@
         </section>
 
         <!-- ============================ PELANGGAN ============================ -->
-        <section class="page" id="page-pelanggan" aria-labelledby="pelangganHeading">
+        <section class="page" id="page-pelanggan" aria-label="Daftar pelanggan">
           <div class="page-head">
-            <div>
-              <h2 id="pelangganHeading">Daftar Pelanggan</h2>
-              <p class="muted">Member otomatis mendapat diskon 10% pada transaksi.</p>
-            </div>
+            <p class="page-desc">Member otomatis mendapat diskon 10% pada transaksi.</p>
             <button class="btn btn-primary" id="togglePelangganForm" type="button" aria-controls="formPelanggan" aria-expanded="false">
               <svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
               <span>Daftarkan Pelanggan</span>
@@ -340,7 +342,7 @@
           </div>
 
           <form id="formPelanggan" class="panel form-panel hidden" aria-label="Form tambah pelanggan">
-            <h3 class="form-title">Daftarkan Pelanggan Baru</h3>
+            <h2 class="form-title">Daftarkan Pelanggan Baru</h2>
             <div class="form-grid">
               <div class="form-field">
                 <label for="pelangganId">ID pelanggan</label>
@@ -400,19 +402,16 @@
         </section>
 
         <!-- ============================ TRANSAKSI ============================ -->
-        <section class="page" id="page-transaksi" aria-labelledby="transaksiHeading">
+        <section class="page" id="page-transaksi" aria-label="Transaksi penjualan">
           <div class="page-head">
-            <div>
-              <h2 id="transaksiHeading">Transaksi Penjualan</h2>
-              <p class="muted">Pilih produk, atur jumlah, lalu proses transaksi. Stok diperiksa ulang oleh server.</p>
-            </div>
+            <p class="page-desc">Klik kartu produk untuk menambah ke keranjang, atur jumlah, lalu proses transaksi. Stok diperiksa ulang oleh server.</p>
           </div>
 
           <div class="transaksi-grid">
             <form id="formTransaksi" class="panel transaksi-form" aria-label="Form transaksi baru">
               <div class="panel-head">
                 <div>
-                  <h3>Transaksi Baru</h3>
+                  <h2>Transaksi Baru</h2>
                   <p class="panel-sub" id="transaksiHint">Belum ada item dipilih</p>
                 </div>
                 <span class="badge badge-terracotta" id="badgeDiskon">Diskon 0%</span>
@@ -425,7 +424,7 @@
 
               <div class="picker-section">
                 <div class="section-head">
-                  <h4>Pilih Produk</h4>
+                  <h3>Pilih Produk</h3>
                   <span class="muted" id="pickerCount" aria-live="polite"></span>
                 </div>
                 <div class="picker-controls">
@@ -451,7 +450,7 @@
 
               <div class="cart-section">
                 <div class="section-head">
-                  <h4>Item Transaksi</h4>
+                  <h3>Item Transaksi</h3>
                   <span class="cart-count" id="keranjangCount">0 item</span>
                 </div>
                 <div id="keranjangList" class="cart-list"></div>
@@ -460,19 +459,24 @@
               <div class="total-box">
                 <div><span>Subtotal</span><strong id="txSubtotal">Rp0</strong></div>
                 <div><span>Diskon</span><strong id="txDiskon">Rp0</strong></div>
-                <div class="grand"><span>Total</span><strong id="txTotal">Rp0</strong></div>
               </div>
 
-              <button class="btn btn-primary btn-block" type="submit">
-                <svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>
-                <span>Proses Transaksi</span>
-              </button>
+              <div class="checkout-bar">
+                <div class="checkout-total" role="status" aria-live="polite" aria-atomic="true">
+                  <span>Total belanja</span>
+                  <strong id="txTotal">Rp0</strong>
+                </div>
+                <button class="btn btn-primary checkout-submit" type="submit">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>
+                  <span>Proses Transaksi</span>
+                </button>
+              </div>
             </form>
 
             <article class="panel riwayat-panel">
               <div class="panel-head">
                 <div>
-                  <h3>Riwayat Transaksi</h3>
+                  <h2>Riwayat Transaksi</h2>
                   <p class="panel-sub">Klik struk untuk melihat pratinjau cetak</p>
                 </div>
                 <span class="muted" id="transaksiCount"></span>
@@ -497,12 +501,9 @@
         </section>
 
         <!-- ============================ LAPORAN ============================ -->
-        <section class="page" id="page-laporan" aria-labelledby="laporanHeading">
+        <section class="page" id="page-laporan" aria-label="Laporan penjualan">
           <div class="page-head">
-            <div>
-              <h2 id="laporanHeading">Laporan Penjualan</h2>
-              <p class="muted">Rekap otomatis dari seluruh transaksi yang tersimpan.</p>
-            </div>
+            <p class="page-desc">Rekap otomatis dari seluruh transaksi yang tersimpan.</p>
             <button class="btn btn-primary" id="printLaporan" type="button">
               <svg class="icon" aria-hidden="true"><use href="#icon-printer"></use></svg>
               <span>Cetak Laporan</span>
@@ -531,7 +532,7 @@
             <article class="panel">
               <div class="panel-head">
                 <div>
-                  <h3>Rekap per Produk</h3>
+                  <h2>Rekap per Produk</h2>
                   <p class="panel-sub">Jumlah unit terjual tiap produk</p>
                 </div>
               </div>
@@ -553,7 +554,7 @@
             <article class="panel">
               <div class="panel-head">
                 <div>
-                  <h3>Rekap per Pelanggan</h3>
+                  <h2>Rekap per Pelanggan</h2>
                   <p class="panel-sub">Belanja dan jumlah transaksi pelanggan</p>
                 </div>
               </div>
@@ -577,7 +578,7 @@
           <article class="panel report-panel">
             <div class="panel-head">
               <div>
-                <h3>Ringkasan Laporan</h3>
+                <h2>Ringkasan Laporan</h2>
                 <p class="panel-sub">Teks laporan siap cetak dari class Laporan</p>
               </div>
               <button class="btn btn-ghost btn-sm" id="printLaporan2" type="button">
@@ -590,12 +591,9 @@
         </section>
 
         <!-- ============================ KONSOL ============================ -->
-        <section class="page" id="page-konsol" aria-labelledby="konsolHeading">
+        <section class="page" id="page-konsol" aria-label="Konsol toko batik">
           <div class="page-head">
-            <div>
-              <h2 id="konsolHeading">Konsol Toko Batik</h2>
-              <p class="muted">Semua perintah dijalankan oleh class Python yang sama dengan versi CLI.</p>
-            </div>
+            <p class="page-desc">Mode pengembang: semua perintah dijalankan oleh class Python yang sama dengan versi CLI.</p>
           </div>
 
           <article class="panel console-panel">
@@ -632,7 +630,7 @@
     <div class="modal-backdrop" data-close-modal></div>
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-head">
-        <h3 id="modalTitle">Struk</h3>
+        <h2 id="modalTitle">Struk</h2>
         <button class="icon-btn" id="modalClose" type="button" aria-label="Tutup pratinjau">
           <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
         </button>
